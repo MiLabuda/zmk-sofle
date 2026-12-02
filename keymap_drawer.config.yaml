@@ -107,7 +107,7 @@ draw_config:
     mdi: https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/master/svg/{}.svg
     mdil: https://raw.githubusercontent.com/Pictogrammers/MaterialDesignLight/master/svg/{}.svg
     material: https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/{}/default/48px.svg
-  use_local_cache: true
+  use_local_cache: false
 
 parse_config:
   mark_alternate_layer_activators: true
@@ -117,6 +117,21 @@ parse_config:
     type: trans
 
   raw_binding_map:
+    "&altgr_left RALT X": {tap: "X", hold: "AltGr"}
+    "&altgr_right RALT DOT": {tap: ".", hold: "AltGr", shifted: ">"}
+    "&kp RALT": {tap: "AltGr"}
+    "&caps_mode": {tap: "Caps Word", shifted: "Caps Lock"}
+    "&guard_boot": {tap: "Bootloader", shifted: "2× tap"}
+    "&guard_bt_clear": {tap: "Clear BT", shifted: "2× tap"}
+    "&go_base": {tap: "BASE", shifted: "2× tap"}
+    "&go_extra": {tap: "QWERTY", shifted: "2× tap"}
+    "&go_tap": {tap: "TAP", shifted: "2× tap"}
+    "&lock_nav": {tap: "Lock NAV", shifted: "2× tap"}
+    "&lock_mouse": {tap: "Lock MOUSE", shifted: "2× tap"}
+    "&lock_media": {tap: "Lock MEDIA", shifted: "2× tap"}
+    "&lock_num": {tap: "Lock NUM", shifted: "2× tap"}
+    "&lock_sym": {tap: "Lock SYM", shifted: "2× tap"}
+    "&lock_fun": {tap: "Lock FUN", shifted: "2× tap"}
     # Layers
     "&ltq 1 BACKSPACE":
       tap:  $$mdi:backspace$$

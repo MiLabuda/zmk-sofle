@@ -1,5 +1,6 @@
 # Sofle
 
+- [Miryoku experiment: layout, testing and rollback](docs/miryoku-v1.md)
 - [Chinese](README.md)
 - [English](README_EN.md)
 
@@ -23,5 +24,7 @@
 For 3D printed model files or any issues and malfunctions with the keyboard, please contact [380465425@qq.com](mailto:380465425@qq.com)
 
 ## Sofle Keymap
+
+The checked-in diagram below is the baseline. This branch builds the Miryoku diagram as a `miryoku-drawings` artifact instead of overwriting it.
 
 ![Sofle键位图](keymap-drawer/eyelash_sofle.svg)

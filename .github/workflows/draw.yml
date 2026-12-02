@@ -9,10 +9,13 @@ on:
 
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@467abe2a2fee3a1ec1658d8c3fe33d1cc562b53c
     permissions:
-      contents: write
+      contents: read
     with:
-      commit_message: "[Draw] ${{ github.event.head_commit.message }}"
-      destination: "commit"
-      fail_on_error: ${{ fromJSON(true) }}
+      install_version: "0.23.0"
+      keymap_patterns: "config/eyelash_sofle.keymap"
+      west_config_path: ""
+      destination: "artifact"
+      artifact_name: "miryoku-drawings"
+      fail_on_error: true
