@@ -70,6 +70,14 @@ def main():
     require([nav[(2, col)] for col in range(8, 13)] ==
             ["&caps_mode", "&kp LEFT", "&kp DOWN", "&kp UP", "&kp RIGHT"],
             "NAV Caps Word or arrow row changed")
+    require([nav[(1, col)] for col in range(1, 6)] ==
+            ["&kp LG(Z)", "&kp LG(X)", "&kp LG(C)", "&kp LG(V)", "&kp LG(UP)"],
+            "NAV left-hand editing or beginning-of-file shortcut changed")
+    require(nav[(3, 4)] == "&kp RET", "NAV D must send Enter")
+    mouse = dict(zip(positions, layers["MOUSE"]))
+    require([mouse[(1, col)] for col in range(1, 6)] ==
+            ["&kp LG(Z)", "&kp LG(X)", "&kp LG(C)", "&kp LG(V)", "&kp LG(LS(Z))"],
+            "MOUSE left-hand editing shortcuts changed")
     require(dict(zip(positions, layers["TAP"]))[(4, 0)] == "&go_base", "TAP needs an encoder exit")
     top = [(position, col) for position, (row, col) in enumerate(positions) if row == 0]
     require([layers["BASE"][i] for i, col in top if col != 7] ==

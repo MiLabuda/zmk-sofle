@@ -194,14 +194,14 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        // NAV (left Space hold): left/down/up/right together under the right fingers.
+        // NAV (left Space hold): left-hand editing; B keeps beginning-of-file navigation.
         nav_layer {
             display-name = "NAV";
             bindings = <
 &trans &trans    &trans    &trans     &trans    &trans         &trans  &trans        &trans        &trans        &trans         &trans       &trans
-&none  &guard_boot &go_tap &go_extra &go_base &kp LG(UP)        &none   &kp LG(LS(Z)) &kp LG(V)     &kp LG(C)     &kp LG(X)      &kp LG(Z)    &none
+ &none  &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(UP)       &none   &kp LG(LS(Z)) &kp LG(V)     &kp LG(C)     &kp LG(X)      &kp LG(Z)    &none
 &none  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT &kp LG(DOWN)    &none   &caps_mode    &kp LEFT       &kp DOWN      &kp UP         &kp RIGHT    &none
-&none  &none     &kp RALT   &lock_num  &none     &none          &none   &kp INS       &kp LG(LEFT)   &kp PG_DN     &kp PG_UP      &kp LG(RIGHT) &none
+ &none  &none     &kp RALT   &lock_num  &kp RET   &none          &none   &kp INS       &kp LG(LEFT)   &kp PG_DN     &kp PG_UP      &kp LG(RIGHT) &none
 &trans &none     &trans     &kp ESC    &trans    &kp TAB        &none   &kp BSPC      &kp RET        &kp DEL       &trans          &none
             >;
             sensor-bindings = <&scroll_encoder>;
@@ -212,7 +212,7 @@
             display-name = "MOUSE";
             bindings = <
 &trans &trans    &trans    &trans     &trans    &trans         &trans  &trans          &trans          &trans          &trans          &trans &trans
-&none  &guard_boot &go_tap &go_extra &go_base &none             &none   &kp LG(LS(Z))   &kp LG(V)       &kp LG(C)       &kp LG(X)       &kp LG(Z) &none
+ &none  &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z))    &none   &kp LG(LS(Z))   &kp LG(V)       &kp LG(C)       &kp LG(X)       &kp LG(Z) &none
 &none  &kp LCTRL  &kp LALT  &kp LGUI  &kp LSHFT &none           &none   &none           &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP    &mmv MOVE_RIGHT &none
 &none  &none     &kp RALT   &lock_sym  &none     &none          &none   &none           &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP    &msc SCRL_RIGHT &none
 &trans &none     &trans     &kp ESC    &kp SPACE &trans         &none   &mkp RCLK       &mkp LCLK       &mkp MCLK       &trans          &none
