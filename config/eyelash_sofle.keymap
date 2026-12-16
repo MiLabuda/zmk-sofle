@@ -133,7 +133,7 @@
         compatible = "zmk,keymap";
 
         // Matrix row 4 includes the left encoder button and an extra inner position.
-        // Core thumbs: three Miryoku keys plus RALT per side. Outer thumbs tap Hyper and hold BUTTON.
+        // Outer thumbs: Wispr Flow on the left, Hyper+F8 / BUTTON on the right.
         base_layer {
             display-name = "BASE";
             bindings = <
@@ -141,7 +141,7 @@
 &kp HYP(F1)  &kp Q        &kp W        &kp F         &kp P               &kp B                  &none  &kp J                 &kp L               &kp U                &kp Y              &kp SQT            &kp HYP(F4)
 &kp HYP(F2)  &hrm_left LCTRL A &hrm_left LALT R &hrm_left LGUI S &hrm_left LSHFT T &kp G          &none  &kp M                 &hrm_right RSHFT N  &hrm_right RGUI E    &hrm_right LALT I   &hrm_right RCTRL O  &kp HYP(F5)
 &kp HYP(F3)  &kp Z        &altgr_left RALT X &kp C   &kp D               &kp V                  &none  &kp K                 &kp H               &kp COMMA            &altgr_right RALT DOT &kp FSLH           &kp HYP(F6)
-&kp C_MUTE   &thumb_lt L_BUTTON HYP(F7) &kp RALT &thumb_lt L_MEDIA ESC &thumb_lt L_NAV SPACE &thumb_lt L_MOUSE TAB &none &thumb_lt L_NUM BSPC &thumb_lt L_SYM RET &thumb_lt L_FUN DEL &kp RALT &thumb_lt L_BUTTON HYP(F8)
+&kp C_MUTE   &kp LC(LG(N0)) &kp RALT &thumb_lt L_MEDIA ESC &thumb_lt L_NAV SPACE &thumb_lt L_MOUSE TAB &none &thumb_lt L_NUM BSPC &thumb_lt L_SYM RET &thumb_lt L_FUN DEL &kp RALT &thumb_lt L_BUTTON HYP(F8)
             >;
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
@@ -172,7 +172,7 @@
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 
-        // BUTTON (outer thumb hold): pointer buttons, clipboard and guarded layer locks.
+        // BUTTON (right outer thumb hold): pointer buttons, clipboard and guarded layer locks.
         button_layer {
             display-name = "BUTTON";
             bindings = <

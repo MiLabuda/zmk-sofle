@@ -85,17 +85,15 @@ def main():
     require([layers["BASE"][i] for i, col in top if col != 7] ==
             [f"&kp F{n}" for n in range(13, 25)], "Macro row must be F13–F24 in order")
     require(base[(0, 7)] == "&none", "Extra inner position in the macro row must stay disabled")
-    hyper = {(row, 0): row for row in range(1, 4)}
-    hyper.update({(row, 13): row + 3 for row in range(1, 4)})
-    hyper.update({(4, 1): 7, (4, 12): 8})
+    base_shortcuts = {(row, 0): f"&kp HYP(F{row})" for row in range(1, 4)}
+    base_shortcuts.update({(row, 13): f"&kp HYP(F{row + 3})" for row in range(1, 4)})
+    base_shortcuts[(4, 1)] = "&kp LC(LG(N0))"
+    base_shortcuts[(4, 12)] = "&thumb_lt L_BUTTON HYP(F8)"
     require("#define HYP(key) LC(LA(LS(LG(key))))" in source, "Hyper must emit all four modifiers")
     for name, bindings in layers.items():
         by_position = dict(zip(positions, bindings))
-        for position, number in hyper.items():
-            expected = "&none"
-            if name == "BASE":
-                behavior = "thumb_lt L_BUTTON" if position[0] == 4 else "kp"
-                expected = f"&{behavior} HYP(F{number})"
+        for position, binding in base_shortcuts.items():
+            expected = binding if name == "BASE" else "&none"
             require(by_position[position] == expected, f"{name} {position} must be {expected}")
         require(by_position[(4, 7)] in ("&none", "&trans") and base[(4, 7)] == "&none",
                 f"{name} uses the extra inner thumb-row position")
