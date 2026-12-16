@@ -66,6 +66,8 @@ def main():
         require(base[(2, col)] == f"&{binding}", f"BASE home-row col {col} is not CAGS")
     require(base[(3, 2)] == "&altgr_left RALT X" and base[(3, 11)] == "&altgr_right RALT DOT",
             "Missing RALT on X or Dot")
+    require(base[(3, 1)] == "&kp Z" and base[(3, 12)] == "&kp FSLH",
+            "Z and Slash must be plain keys")
     nav = dict(zip(positions, layers["NAV"]))
     require([nav[(2, col)] for col in range(8, 13)] ==
             ["&caps_mode", "&kp LEFT", "&kp DOWN", "&kp UP", "&kp RIGHT"],
@@ -90,7 +92,10 @@ def main():
     for name, bindings in layers.items():
         by_position = dict(zip(positions, bindings))
         for position, number in hyper.items():
-            expected = f"&kp HYP(F{number})" if name == "BASE" else "&none"
+            expected = "&none"
+            if name == "BASE":
+                behavior = "thumb_lt L_BUTTON" if position[0] == 4 else "kp"
+                expected = f"&{behavior} HYP(F{number})"
             require(by_position[position] == expected, f"{name} {position} must be {expected}")
         require(by_position[(4, 7)] in ("&none", "&trans") and base[(4, 7)] == "&none",
                 f"{name} uses the extra inner thumb-row position")
